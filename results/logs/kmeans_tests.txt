@@ -1,0 +1,10 @@
+K-Means unit tests (src.kmeans.KMeans)
+============================================================
+[PASS] blob recovery: purity=1.000, max centre error=0.112
+[PASS] reproducibility (same seed): inertia=1519.463306
+[PASS] Lloyd fixed point: nearest-centre assignment=True, max mean error=0.00e+00
+[PASS] inertia curve k = 1..5: inertia(k=1..5)=1259.55, 961.31, 771.95, 622.56, 547.32
+[PASS] empty clusters: inertia=0.0000, iterations=1
+[PASS] k-means++ initialisation: existing samples=True, distinct centres=True
+
+Summary: 6 passed, 0 failed

@@ -1,0 +1,37 @@
+Fashion-MNIST data validation (assignment 2 split)
+============================================================
+
+[INFO] size t10k-images-idx3-ubyte.gz: 4318 KB
+[INFO] sha256 t10k-images-idx3-ubyte.gz: 346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073
+[INFO] size t10k-labels-idx1-ubyte.gz: 5 KB
+[INFO] sha256 t10k-labels-idx1-ubyte.gz: 67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5
+[INFO] size train-images-idx3-ubyte.gz: 25803 KB
+[INFO] sha256 train-images-idx3-ubyte.gz: 3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84
+[INFO] size train-labels-idx1-ubyte.gz: 29 KB
+[INFO] sha256 train-labels-idx1-ubyte.gz: a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845
+[PASS] train images shape: (60000, 28, 28)
+[PASS] test images shape: (10000, 28, 28)
+[PASS] train labels shape: (60000,)
+[PASS] test labels shape: (10000,)
+[PASS] label range: max train=9, max test=9
+[PASS] x_train shape: (784, 50000)
+[PASS] x_val shape: (784, 10000)
+[PASS] x_test shape: (784, 10000)
+[PASS] x_train matches raw files: exact match
+[PASS] y_train matches raw files: exact match
+[PASS] x_val matches raw files: exact match
+[PASS] y_val matches raw files: exact match
+[PASS] x_test matches raw files: exact match
+[PASS] y_test matches raw files: exact match
+[PASS] train/validation boundary: train = train-file rows 0..49,999; validation = rows 50,000..59,999 (disjoint)
+[INFO] class counts train: [4977, 5012, 4992, 4979, 4950, 5004, 5030, 5045, 5032, 4979]
+[INFO] class counts validation: [1023, 988, 1008, 1021, 1050, 996, 970, 955, 968, 1021]
+[INFO] class counts test: [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+[PASS] train split approx. balanced: expected ~5000 per class
+[PASS] validation split approx. balanced: expected ~1000 per class
+[PASS] test split balanced: 1000 per class
+[PASS] normalisation range: 0.00 .. 1.00
+[PASS] train pixel mean vs reference: 0.2855 (reference 0.286)
+[PASS] train pixel std vs reference: 0.3528 (reference 0.353)
+
+Summary: 32 entries ok, 0 failed

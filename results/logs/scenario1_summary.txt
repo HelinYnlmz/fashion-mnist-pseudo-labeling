@@ -1,0 +1,25 @@
+Assignment 2 - scenario 1 summary
+timestamp: 2026-12-27T02:54:19
+model: MLP(784-256(relu)-64(relu)-10, lr=0.1, params=218,058)
+samples: train=50,000  validation=10,000  test=10,000
+epochs run: 145  (first epoch with 100% train accuracy: 145)
+best validation accuracy: 0.8971 at epoch 137
+final training accuracy: 1.0000
+final validation accuracy: 0.8956
+TEST accuracy: 0.8953
+training time: 9.7 minutes
+
+test set (10,000 samples)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     841       1      21      17       4       1     109       0       6       0
+Trouse       6     977       1      10       5       0       0       0       1       0
+Pullov      21       0     836       7      67       0      66       0       3       0
+ Dress      24       6      18     891      30       0      28       0       3       0
+  Coat       1       2      95      26     824       0      48       0       4       0
+Sandal       1       0       0       1       1     961       0      22       3      11
+ Shirt     114       0      73      25      55       0     725       0       8       0
+Sneake       0       0       0       0       0       9       0     965       2      24
+   Bag       5       0       3       3       3       1       7       5     973       0
+Ankle        0       0       0       0       0       9       1      30       0     960
+per-class recall: T-shir=0.841, Trouse=0.977, Pullov=0.836, Dress=0.891, Coat=0.824, Sandal=0.961, Shirt=0.725, Sneake=0.965, Bag=0.973, Ankle =0.960

@@ -1,0 +1,24 @@
+exp_alt1_k50.py - assignment 2, alt senaryo 1 (k = 50)
+timestamp: 2026-12-27T03:12:16
+pca components=50 (cumulative explained variance 0.8627), seed=42
+clusters=50, kmeans n_init=3, max_iter=300
+kmeans result: inertia=666090.43, iterations=94, distinct revealed classes=10
+mlp: MLP(50-256(relu)-64(relu)-10, lr=0.1, params=30,154)
+early stopping: patience=10, best validation checkpoint restored
+
+epoch	train_loss	train_acc	val_loss	val_acc	seconds
+1	0.242337	0.896340	2.306626	0.653000	2.53
+2	0.143537	0.952980	3.003159	0.650400	2.59
+3	0.122800	0.955440	3.204868	0.649400	3.81
+4	0.107288	0.928380	3.865282	0.643600	4.55
+5	0.096232	0.960000	4.170665	0.652600	3.27
+6	0.089455	0.961580	4.226822	0.651800	2.80
+7	0.083459	0.930320	4.907338	0.637100	2.99
+8	0.078227	0.972220	4.631590	0.648300	2.14
+9	0.072921	0.967700	4.755104	0.647200	3.50
+10	0.068745	0.975800	5.064848	0.645900	3.29
+11	0.065013	0.974980	5.054789	0.649300	4.30
+
+summary
+first epoch with 100% train accuracy: None
+best validation accuracy: 0.6530 at epoch 1

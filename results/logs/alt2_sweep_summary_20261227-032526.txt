@@ -1,0 +1,155 @@
+Assignment 2 - alt senaryo 2 sweep summary (elbow + k taraması)
+timestamp: 2026-12-27T03:25:26
+pca components=50 (cumulative explained variance 0.8627), seed=42
+pipeline per k: kmeans n_init=3 -> nearest sample per cluster -> pseudo-labels -> MLP (256, 64) relu lr=0.1 batch=64 (max 100 epochs, patience 10)
+val_acc selects the k; test_acc and test confusion matrices are reported for every k
+pseudo_acc = share of pseudo-labels matching the true training labels (diagnostic only)
+
+elbow curve (inertia, n_init=1)
+   k       inertia  iterations
+----  ------------  ----------
+   5     1492239.5          67
+  10     1165725.4          65
+  15      960810.6          40
+  20      867671.1          80
+  30      770288.0          48
+  40      709474.6         109
+  50      666202.6          64
+  60      638286.3          94
+  80      591824.3          99
+ 100      558224.8         118
+geometric elbow suggestion: k = 20
+
+classification sweep
+        k  inertia  kmeans_iter  distinct  pseudo_acc  epochs  best_epoch  train_acc  val_acc  test_acc  minutes
+---------  -------  -----------  --------  ----------  ------  ----------  ---------  -------  --------  -------
+       10  1129457.6           71         7      0.4122      13           3     0.9735   0.4189    0.4095      0.4
+       20  867671.1           80         9      0.5868      11           1     0.9323   0.5962    0.5902      0.2
+       30  770288.0           48        10      0.6144      21          11     0.9767   0.6147    0.6172      0.5
+       40  709474.6          109        10      0.6372      25          15     0.9784   0.6371    0.6382      0.9
+       50  666090.4           94        10      0.6505      11           1     0.8963   0.6530    0.6467      0.3
+       60  633376.8           94        10      0.7007      24          14     0.9728   0.7025    0.6954      0.6
+       80  588871.8           79        10      0.7062      13           3     0.9394   0.7123    0.7023      0.3
+      100  558224.8          118        10      0.7159      15           5     0.9140   0.7233    0.7185      0.3
+
+best k by validation accuracy: k = 100 (val_acc=0.7233, test_acc=0.7185, inertia=558224.8)
+
+test confusion matrix - k = 10 (test_acc=0.4095)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir       0      32      28       0     257       2     674       0       7       0
+Trouse       0     877       2       0      52       0      68       0       1       0
+Pullov       0       4     313       0     278       0     396       0       9       0
+ Dress       0     482       2       0     187       0     326       0       3       0
+  Coat       0      24     218       0     117       0     634       0       7       0
+Sandal       0       0       0       0     247     624       0       0       1     128
+ Shirt       0      16     148       0     353       2     464       0      17       0
+Sneake       0       0       0       0       0     834       0       0       1     165
+   Bag       0       5      60       0     102      61      13       0     753       6
+Ankle        0       0       0       0      20      30       2       0       1     947
+per-class recall: T-shir=0.000, Trouse=0.877, Pullov=0.313, Dress=0.000, Coat=0.117, Sandal=0.624, Shirt=0.464, Sneake=0.000, Bag=0.753, Ankle =0.947
+
+test confusion matrix - k = 20 (test_acc=0.5902)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     459       0      53     110       0       0     360       7      11       0
+Trouse       0     767       8     128       0       0      96       0       1       0
+Pullov       5       0     659      19       0       0     308       3       6       0
+ Dress       9       2      23     750       0       0     210       1       5       0
+  Coat       0       2     456     147       0       0     381       4      10       0
+Sandal       0       0       0       2       0     339       2     614       1      42
+ Shirt      86       0     378     109       0       1     399       9      18       0
+Sneake       0       0       0       0       0       1       0     970       0      29
+   Bag       1       0      87       5       0      19      26      96     765       1
+Ankle        0       0       1       2       0      38       1     162       2     794
+per-class recall: T-shir=0.459, Trouse=0.767, Pullov=0.659, Dress=0.750, Coat=0.000, Sandal=0.339, Shirt=0.399, Sneake=0.970, Bag=0.765, Ankle =0.794
+
+test confusion matrix - k = 30 (test_acc=0.6172)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     579       1     186      70      15       0     136       3      10       0
+Trouse       7     856      49      55      10       0      23       0       0       0
+Pullov       5       1     662       8      46       0     271       0       7       0
+ Dress      24      16     152     657      42       0     101       0       8       0
+  Coat       0       3     463      73     185       0     267       0       9       0
+Sandal       0       0       1       1       0     264      12     494       1     227
+ Shirt     136       0     374      61      42       0     364       2      20       1
+Sneake       0       0       0       0       0       0       0     882       0     118
+   Bag       0       1      73       1       5       2      40      25     803      50
+Ankle        0       0       3       0       0      24       0      52       1     920
+per-class recall: T-shir=0.579, Trouse=0.856, Pullov=0.662, Dress=0.657, Coat=0.185, Sandal=0.264, Shirt=0.364, Sneake=0.882, Bag=0.803, Ankle =0.920
+
+test confusion matrix - k = 40 (test_acc=0.6382)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     697       0      66     108      12       0     106       2       9       0
+Trouse      19     861       3      82      14       0      20       0       1       0
+Pullov       6       0     583      15      93       0     296       0       7       0
+ Dress      49       3      22     829      47       0      45       0       5       0
+  Coat       1       0     337      93     257       0     304       0       8       0
+Sandal       0       0       0       5       0     262      18     646       5      64
+ Shirt     197       0     310      79      50       0     342       2      20       0
+Sneake       0       0       0       0       0       0       0     807       1     192
+   Bag       0       0      83      14       6       5      17      55     817       3
+Ankle        0       0       0       2       0      27       0      43       1     927
+per-class recall: T-shir=0.697, Trouse=0.861, Pullov=0.583, Dress=0.829, Coat=0.257, Sandal=0.262, Shirt=0.342, Sneake=0.807, Bag=0.817, Ankle =0.927
+
+test confusion matrix - k = 50 (test_acc=0.6467)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     847       0      33      38      16       1      53       1      11       0
+Trouse      52     872       1      39       9       0      26       0       1       0
+Pullov      18       0     408       7     231       0     329       0       7       0
+ Dress     184       5       9     662      86       0      48       0       6       0
+  Coat      24       1     165      44     550       0     207       0       9       0
+Sandal       1       0       0       2       0     169      24     600      43     161
+ Shirt     324       0     179      15     170       0     288       0      24       0
+Sneake       0       0       0       0       0       0       1     913      41      45
+   Bag      10       0      64       5       8       2      22       9     880       0
+Ankle        2       0       0       1       0       8       0      86      25     878
+per-class recall: T-shir=0.847, Trouse=0.872, Pullov=0.408, Dress=0.662, Coat=0.550, Sandal=0.169, Shirt=0.288, Sneake=0.913, Bag=0.880, Ankle =0.878
+
+test confusion matrix - k = 60 (test_acc=0.6954)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     755       0      15      74      28       1     115       1      11       0
+Trouse      18     893       4      58      15       0      11       0       1       0
+Pullov       9       0     445      13     237       2     288       0       6       0
+ Dress      75       7       5     777      86       1      45       0       4       0
+  Coat       5       1     223      73     399       0     291       0       8       0
+Sandal       0       0       0       5       0     787       1      76       8     123
+ Shirt     241       1     189      51     108       4     385       0      21       0
+Sneake       0       0       0       0       0     151       0     784       1      64
+   Bag       1       2      44      17      16      26      20      12     859       3
+Ankle        0       0       0       1       1      68       0      60       0     870
+per-class recall: T-shir=0.755, Trouse=0.893, Pullov=0.445, Dress=0.777, Coat=0.399, Sandal=0.787, Shirt=0.385, Sneake=0.784, Bag=0.859, Ankle =0.870
+
+test confusion matrix - k = 80 (test_acc=0.7023)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     818       0      26      83      17       3      38       0      15       0
+Trouse      14     894       7      58      10       0      16       0       1       0
+Pullov      29       1     387       7     253       0     309       0      14       0
+ Dress      77      11       3     772      89       1      41       0       6       0
+  Coat      24       2     166      46     480       0     270       0      12       0
+Sandal       1       0       0       2       0     825       0      30       6     136
+ Shirt     283       1     114      54     139       2     372       0      35       0
+Sneake       0       0       0       0       0     248       0     641       2     109
+   Bag       6       0      12      25       8      35      12       7     893       2
+Ankle        0       0       0       0       0      27       0      31       1     941
+per-class recall: T-shir=0.818, Trouse=0.894, Pullov=0.387, Dress=0.772, Coat=0.480, Sandal=0.825, Shirt=0.372, Sneake=0.641, Bag=0.893, Ankle =0.941
+
+test confusion matrix - k = 100 (test_acc=0.7185)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     798       0      34      36      54       5      53       0      20       0
+Trouse       5     844      20      89      22       1      19       0       0       0
+Pullov      14       0     631       5     225       3     113       0       9       0
+ Dress      41       2      16     686     146       2     101       0       6       0
+  Coat       3       0     259      51     550       2     127       0       8       0
+Sandal       1       0       0       2       0     772       0     130       9      86
+ Shirt     242       0     257      20     201       5     249       0      26       0
+Sneake       0       0       0       0       0      73       0     842       1      84
+   Bag       1       0      42       7      11      29       6       7     895       2
+Ankle        0       0       1       0       1      38       0      40       2     918
+per-class recall: T-shir=0.798, Trouse=0.844, Pullov=0.631, Dress=0.686, Coat=0.550, Sandal=0.772, Shirt=0.249, Sneake=0.842, Bag=0.895, Ankle =0.918

@@ -1,0 +1,18 @@
+elbow inertia - assignment 2, alt senaryo 2
+timestamp: 2026-12-27T03:15:35
+pca components=50, kmeans n_init=1, max_iter=300, seed=42
+
+   k       inertia  iterations  minutes
+----  ------------  ----------  -------
+   5     1492239.5          67      0.1
+  10     1165725.4          65      0.2
+  15      960810.6          40      0.1
+  20      867671.1          80      0.2
+  30      770288.0          48      0.1
+  40      709474.6         109      0.3
+  50      666202.6          64      0.2
+  60      638286.3          94      0.2
+  80      591824.3          99      0.4
+ 100      558224.8         118      0.5
+
+geometric elbow suggestion: k = 20

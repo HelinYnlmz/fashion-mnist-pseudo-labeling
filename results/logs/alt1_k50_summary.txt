@@ -1,0 +1,44 @@
+Assignment 2 - alt senaryo 1 (k = 50) summary
+timestamp: 2026-12-27T03:12:20
+pca components: 50 (cumulative explained variance 0.8627)
+clusters k=50 (KMeans n_init=3, seed=42): inertia=666090.43, iterations=94, distinct revealed classes=10
+revealed labels of the nearest image of every cluster (cluster order): [7, 6, 4, 0, 2, 6, 9, 8, 0, 5, 8, 9, 7, 3, 9, 1, 2, 3, 3, 8, 0, 2, 7, 7, 4, 7, 4, 0, 6, 2, 0, 2, 7, 1, 9, 6, 4, 3, 1, 3, 1, 4, 8, 0, 7, 3, 8, 9, 8, 9]
+class counts among the revealed 50 labels: [6, 4, 5, 6, 5, 1, 4, 7, 6, 6]
+pseudo-label class counts over the 50,000 training samples: [5556, 4427, 5016, 5505, 4869, 850, 5019, 9374, 4418, 4966]
+pseudo-label accuracy vs true training labels (diagnostic only): 0.6505
+mlp: MLP(50-256(relu)-64(relu)-10, lr=0.1, params=30,154)
+epochs run: 11 (best validation epoch: 1)
+training accuracy on pseudo-labels: 0.8963
+VALIDATION accuracy: 0.6530
+TEST accuracy: 0.6467
+training time: 0.6 minutes
+
+validation set (10,000 samples)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     889       1      29      35       8       0      50       1      10       0
+Trouse      37     874       3      43       5       0      26       0       0       0
+Pullov      18       0     380       2     272       0     321       0      15       0
+ Dress     179       2       5     703      80       0      48       0       4       0
+  Coat      46       1     136      49     597       0     214       0       7       0
+Sandal       2       0       1       0       0     145      36     617      52     143
+ Shirt     286       0     174      10     169       0     314       1      16       0
+Sneake       0       0       0       0       0       0       2     871      32      50
+   Bag       9       0      46       8       9       1      23      16     855       1
+Ankle        4       0       0       1       0       6       1      86      21     902
+per-class recall: T-shir=0.869, Trouse=0.885, Pullov=0.377, Dress=0.689, Coat=0.569, Sandal=0.146, Shirt=0.324, Sneake=0.912, Bag=0.883, Ankle =0.883
+
+test set (10,000 samples)
+confusion matrix (rows = true, cols = predicted)
+        T-shir  Trouse  Pullov   Dress    Coat  Sandal   Shirt  Sneake     Bag  Ankle 
+T-shir     847       0      33      38      16       1      53       1      11       0
+Trouse      52     872       1      39       9       0      26       0       1       0
+Pullov      18       0     408       7     231       0     329       0       7       0
+ Dress     184       5       9     662      86       0      48       0       6       0
+  Coat      24       1     165      44     550       0     207       0       9       0
+Sandal       1       0       0       2       0     169      24     600      43     161
+ Shirt     324       0     179      15     170       0     288       0      24       0
+Sneake       0       0       0       0       0       0       1     913      41      45
+   Bag      10       0      64       5       8       2      22       9     880       0
+Ankle        2       0       0       1       0       8       0      86      25     878
+per-class recall: T-shir=0.847, Trouse=0.872, Pullov=0.408, Dress=0.662, Coat=0.550, Sandal=0.169, Shirt=0.288, Sneake=0.913, Bag=0.880, Ankle =0.878

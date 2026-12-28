@@ -1,0 +1,25 @@
+exp_alt2_elbow.py - assignment 2, alt senaryo 2 (k = 80)
+timestamp: 2026-12-27T03:23:33
+pca components=50, clusters=80, seed=42
+kmeans: n_init=3, max_iter=300, inertia=588871.80, iterations=79, distinct revealed labels=10
+mlp: hidden=(256, 64), activation=relu, lr=0.1, batch=64
+early stopping: patience=10, best validation checkpoint restored
+
+epoch	train_loss	train_acc	val_loss	val_acc	seconds
+1	0.318980	0.894280	1.323615	0.712000	1.35
+2	0.201466	0.930920	1.570121	0.706800	1.47
+3	0.169048	0.939380	1.697794	0.712300	1.73
+4	0.149515	0.931640	2.033991	0.701600	1.55
+5	0.132843	0.952100	2.009242	0.709300	1.67
+6	0.122013	0.953840	2.186770	0.703000	1.59
+7	0.112197	0.873780	2.930475	0.655100	1.45
+8	0.108294	0.958960	2.518304	0.698400	1.32
+9	0.100074	0.962200	2.582899	0.699700	1.42
+10	0.094871	0.962160	2.613878	0.705300	1.70
+11	0.091248	0.970380	2.703085	0.705100	1.47
+12	0.085366	0.948620	2.778462	0.699500	1.50
+13	0.083838	0.966800	2.727701	0.711400	1.39
+
+summary
+first epoch with 100% train accuracy: None
+best validation accuracy: 0.7123 at epoch 3

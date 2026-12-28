@@ -1,0 +1,11 @@
+PCA unit tests (src.pca_model.PCA)
+============================================================
+[PASS] orthonormal components (full basis): max |C^T C - I| = 2.00e-15
+[PASS] eigenvalues sorted / non-negative: first=33.652, last=1.298e-03
+[PASS] explained variance ratios sum to 1: sum=1.000000
+[PASS] full projection reconstructs X: max abs error=6.22e-15
+[PASS] projection covariance diagonal = eigenvalues: max off-diagonal=3.42e-15
+[PASS] cumulative explained variance curve: matches cumsum(eigenvalues)/sum
+[PASS] real images: 500 components explain most variance: ratio(500)=0.9962
+
+Summary: 7 passed, 0 failed
